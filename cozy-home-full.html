@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Home | أدوات منزلية فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+  border: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: inherit;
+  line-height: 1.2;
+}
+
+/* ============================================
+   COZY HOME — MAIN STYLES
+   ============================================ */
+
+:root {
+  --cream: #FAF6F0;
+  --warm-white: #FFFDF9;
+  --terracotta: #C4622D;
+  --terracotta-dark: #A04E22;
+  --terracotta-light: #E8845A;
+  --sage: #7C9A7E;
+  --sage-light: #A8C4AA;
+  --dark: #1A1208;
+  --dark-2: #2D2416;
+  --brown: #6B4423;
+  --brown-light: #8B6240;
+  --text: #3D2B1F;
+  --text-muted: #7A6255;
+  --border: #E8DDD4;
+  --shadow: rgba(100, 60, 20, 0.12);
+  --shadow-strong: rgba(100, 60, 20, 0.25);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Cairo', sans-serif;
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== BASE ===== */
+body {
+  font-family: var(--font-body);
+  background-color: var(--warm-white);
+  color: var(--text);
+  direction: rtl;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--radius-xl);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: white;
+  border: 2px solid var(--terracotta);
+  box-shadow: 0 4px 20px rgba(196, 98, 45, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(196, 98, 45, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--terracotta);
+  border: 2px solid var(--terracotta);
+}
+
+.btn-outline:hover {
+  background: var(--terracotta);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-white {
+  background: white;
+  color: var(--terracotta);
+  border: 2px solid white;
+  font-weight: 700;
+}
+
+.btn-white:hover {
+  background: var(--cream);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+}
+
+.full-width { width: 100%; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 16px 0;
+  transition: var(--transition);
+  background: transparent;
+}
+
+.navbar.scrolled {
+  background: rgba(255, 253, 249, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 2px 30px var(--shadow);
+  padding: 12px 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-xl);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--terracotta);
+  color: white;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  box-shadow: 0 2px 12px var(--shadow);
+  color: var(--text);
+  transition: var(--transition);
+  position: relative;
+}
+
+.icon-btn:hover {
+  background: var(--terracotta);
+  color: white;
+  transform: scale(1.05);
+}
+
+.cart-count {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 18px;
+  height: 18px;
+  background: var(--terracotta);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 32px;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* ===== SEARCH OVERLAY ===== */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 18, 8, 0.9);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 120px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.search-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 8px 8px 8px 24px;
+  width: 90%;
+  max-width: 600px;
+  gap: 8px;
+}
+
+.search-box input {
+  flex: 1;
+  font-size: 1.1rem;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: transparent;
+}
+
+.search-box input::placeholder { color: var(--text-muted); }
+
+#closeSearch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cream);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+#closeSearch:hover { background: var(--terracotta); color: white; }
+
+.search-results {
+  width: 90%;
+  max-width: 600px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-result-item {
+  background: white;
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-result-item:hover { background: var(--cream); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 120px 24px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+}
+
+.c1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #E8845A, transparent);
+  top: -200px; right: -100px;
+}
+.c2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #A8C4AA, transparent);
+  bottom: -100px; left: -100px;
+}
+.c3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #E8C4A0, transparent);
+  top: 50%; left: 40%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border: 2px solid var(--border);
+  padding: 8px 18px;
+  border-radius: var(--radius-xl);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--terracotta);
+  width: fit-content;
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1.15;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--terracotta);
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  line-height: 1.8;
+}
+
+.hero-btns {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: white;
+  padding: 20px 28px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px var(--shadow);
+  width: fit-content;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--terracotta);
+}
+
+.stat span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+}
+
+/* ===== HERO VISUAL ===== */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+.hero-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: 0 20px 60px var(--shadow-strong);
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+}
+
+.hero-img-placeholder {
+  background: linear-gradient(135deg, var(--cream) 0%, #F0E8DC 100%);
+  border-radius: var(--radius);
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.room-illustration {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.room-wall {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #F5E6D3 0%, #EDD9C0 100%);
+}
+
+.room-shelf {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 8px;
+  background: #C4A882;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding-bottom: 8px;
+}
+
+.shelf-item {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.room-couch {
+  position: absolute;
+  bottom: 15%;
+  font-size: 4rem;
+  z-index: 2;
+}
+
+.room-lamp {
+  position: absolute;
+  bottom: 30%;
+  right: 15%;
+  font-size: 2.5rem;
+  z-index: 2;
+}
+
+.room-rug {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 30px;
+  background: linear-gradient(90deg, var(--terracotta-light), var(--terracotta), var(--terracotta-light));
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.hero-card-badge {
+  position: absolute;
+  bottom: -16px;
+  right: 24px;
+  background: var(--terracotta);
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(196, 98, 45, 0.4);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.hero-card-badge small {
+  font-size: 0.7rem;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+/* ===== MARQUEE ===== */
+.marquee-strip {
+  background: var(--terracotta);
+  color: white;
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 60px;
+  animation: marqueeRTL 30s linear infinite;
+}
+
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-tag {
+  display: inline-block;
+  background: rgba(196, 98, 45, 0.1);
+  color: var(--terracotta);
+  padding: 6px 18px;
+  border-radius: var(--radius-xl);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ===== CATEGORIES ===== */
+.categories-section {
+  padding: 100px 0;
+  background: var(--warm-white);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 180px);
+  gap: 16px;
+}
+
+.cat-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--border);
+}
+
+.cat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--terracotta), var(--terracotta-light));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cat-card:hover::before { opacity: 1; }
+
+.cat-card:hover h3,
+.cat-card:hover p,
+.cat-card:hover .cat-count { color: white; }
+
+.cat-card.big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.cat-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s;
+}
+
+.cat-card.big .cat-emoji { font-size: 4rem; }
+
+.cat-card:hover .cat-emoji { transform: scale(1.2) rotate(-5deg); }
+
+.cat-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+.cat-card.big h3 { font-size: 1.5rem; }
+
+.cat-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+.cat-count {
+  display: inline-block;
+  background: var(--cream);
+  color: var(--terracotta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-xl);
+  margin-top: 8px;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+/* ===== PRODUCTS ===== */
+.products-section {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 10px 24px;
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--border);
+  background: white;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.filter-btn.active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: white;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.product-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px var(--shadow-strong);
+  border-color: var(--terracotta);
+}
+
+.product-img {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, var(--cream), #F0E0CC);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--terracotta);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-xl);
+}
+
+.product-badge.new { background: var(--sage); }
+.product-badge.sale { background: #E53E3E; }
+
+.wishlist-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 10px var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+
+.wishlist-btn:hover { transform: scale(1.15); }
+.wishlist-btn.active { background: var(--terracotta); }
+
+.product-info {
+  padding: 20px;
+}
+
+.product-cat {
+  font-size: 0.75rem;
+  color: var(--terracotta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.stars-sm { font-size: 0.8rem; }
+
+.rating-count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.product-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-new {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--terracotta);
+}
+
+.price-old {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.add-to-cart {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: white;
+  border: none;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.add-to-cart:hover {
+  background: var(--terracotta-dark);
+  transform: scale(1.1) rotate(90deg);
+}
+
+.load-more-wrap {
+  text-align: center;
+}
+
+/* ===== OFFERS ===== */
+.offers-section {
+  padding: 80px 0;
+  background: var(--warm-white);
+}
+
+.offer-banner {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 60%, #4A2E1A 100%);
+  border-radius: var(--radius-lg);
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.offer-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(196,98,45,0.2), transparent);
+  border-radius: 50%;
+}
+
+.offer-tag {
+  display: inline-block;
+  background: rgba(196, 98, 45, 0.2);
+  color: var(--terracotta-light);
+  padding: 6px 18px;
+  border-radius: var(--radius-xl);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border: 1px solid rgba(196, 98, 45, 0.3);
+}
+
+.offer-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.offer-content p {
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 28px;
+  font-size: 1rem;
+  max-width: 480px;
+}
+
+.countdown {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.count-box {
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.count-box span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+
+.count-box small {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.offer-visual {
+  position: relative;
+  z-index: 1;
+}
+
+.offer-emoji-stack {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.oe {
+  position: absolute;
+  font-size: 3rem;
+  animation: floatOffer 3s ease-in-out infinite;
+}
+
+.oe1 { top: 0; left: 0; animation-delay: 0s; }
+.oe2 { top: 0; right: 0; animation-delay: 0.5s; }
+.oe3 { bottom: 0; left: 0; animation-delay: 1s; }
+.oe4 { bottom: 0; right: 0; animation-delay: 1.5s; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-section {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.testi-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  transition: var(--transition);
+  border: 2px solid var(--border);
+}
+
+.testi-card:hover {
+  border-color: var(--terracotta);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px var(--shadow);
+}
+
+.testi-card.featured {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: white;
+  transform: scale(1.03);
+}
+
+.stars { font-size: 1rem; margin-bottom: 16px; }
+
+.testi-card p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.testi-card.featured p { color: rgba(255,255,255,0.85); }
+
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testi-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.testi-card.featured .testi-avatar {
+  background: white;
+  color: var(--terracotta);
+}
+
+.testi-author strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+
+.testi-card.featured .testi-author strong { color: white; }
+
+.testi-author small {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.testi-card.featured .testi-author small { color: rgba(255,255,255,0.7); }
+
+/* ===== NEWSLETTER ===== */
+.newsletter-section {
+  padding: 80px 0;
+  background: var(--warm-white);
+}
+
+.newsletter-box {
+  background: linear-gradient(135deg, var(--sage), var(--sage-light));
+  border-radius: var(--radius-lg);
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.nl-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.nl-content p {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.95rem;
+}
+
+.nl-form {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  min-width: 280px;
+  max-width: 480px;
+}
+
+.nl-form input {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: var(--radius-xl);
+  background: white;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.nl-form input::placeholder { color: var(--text-muted); }
+
+/* ===== CONTACT ===== */
+.contact-section {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 48px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 2px solid var(--border);
+  transition: var(--transition);
+}
+
+.info-card:hover {
+  border-color: var(--terracotta);
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.info-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.info-card h4 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.contact-form {
+  background: white;
+  border-radius: var(--radius);
+  padding: 40px;
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: var(--transition);
+  background: var(--cream);
+  resize: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--terracotta);
+  background: white;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.8);
+  padding: 80px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 60px;
+}
+
+.footer-brand .logo-text { color: var(--terracotta-light); }
+
+.footer-brand p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.6);
+  margin-top: 16px;
+  max-width: 300px;
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.social-link:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  transform: translateY(-3px);
+}
+
+.footer-links h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.footer-links ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--terracotta-light); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-bottom p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.payment-icons {
+  display: flex;
+  gap: 8px;
+  font-size: 1.2rem;
+}
+
+/* ===== CART SIDEBAR ===== */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 18, 8, 0.6);
+  z-index: 1500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.cart-overlay.active { opacity: 1; pointer-events: all; }
+
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 380px;
+  max-width: 100vw;
+  background: white;
+  z-index: 1600;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 40px var(--shadow-strong);
+}
+
+.cart-sidebar.open { transform: translateX(0); }
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  border-bottom: 2px solid var(--border);
+}
+
+.cart-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.close-cart {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.close-cart:hover { background: var(--terracotta); color: white; }
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-cart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 40px;
+}
+
+.empty-cart span { font-size: 4rem; opacity: 0.3; }
+.empty-cart p { font-weight: 600; font-size: 1rem; }
+.empty-cart small { font-size: 0.85rem; }
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.cart-item-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.cart-item-info { flex: 1; min-width: 0; }
+
+.cart-item-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-price {
+  font-size: 0.85rem;
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--border);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text);
+}
+
+.qty-btn:hover { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+
+.qty-num { font-weight: 700; font-size: 0.95rem; min-width: 20px; text-align: center; }
+
+.cart-footer {
+  padding: 20px;
+  border-top: 2px solid var(--border);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+
+.cart-total strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--terracotta);
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--dark);
+  color: white;
+  padding: 14px 28px;
+  border-radius: var(--radius-xl);
+  font-size: 0.95rem;
+  font-weight: 600;
+  z-index: 3000;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  white-space: nowrap;
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: white;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: 0 4px 20px rgba(196, 98, 45, 0.4);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back-to-top:hover { transform: translateY(-4px); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cat-card.big { grid-column: span 2; grid-row: span 1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    position: fixed;
+    top: 0; right: 0;
+    height: 100vh;
+    width: 260px;
+    background: white;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 24px 24px;
+    gap: 4px;
+    transform: translateX(100%);
+    transition: transform 0.4s;
+    box-shadow: -4px 0 30px var(--shadow);
+    z-index: 999;
+  }
+
+  .nav-links.open { transform: translateX(0); }
+  .nav-link { width: 100%; padding: 12px 16px; border-radius: var(--radius-sm); }
+
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; text-align: center; }
+  .hero-visual { display: none; }
+  .hero-btns { justify-content: center; }
+  .hero-stats { margin: 0 auto; }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+  .cat-card.big { grid-column: span 2; grid-row: span 1; }
+
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .offer-banner {
+    grid-template-columns: 1fr;
+    padding: 40px 24px;
+  }
+  .offer-visual { display: none; }
+
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .testi-card.featured { transform: none; }
+
+  .newsletter-box {
+    flex-direction: column;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .nl-form { flex-direction: column; }
+
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .categories-grid { grid-template-columns: 1fr; }
+  .cat-card.big { grid-column: span 1; }
+  .hero-stats { flex-wrap: wrap; gap: 16px; }
+  .countdown { gap: 8px; }
+  .count-box { padding: 10px 14px; }
+  .count-box span { font-size: 1.5rem; }
+}
+
+/* ============================================
+   COZY HOME — ANIMATIONS
+   ============================================ */
+
+/* ===== FADE IN ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== FLOATING ===== */
+.floating {
+  animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+/* ===== MARQUEE ===== */
+@keyframes marqueeRTL {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== OFFER FLOATS ===== */
+@keyframes floatOffer {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===== PRODUCT CARD APPEAR ===== */
+.product-card {
+  animation: cardAppear 0.5s ease forwards;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ===== SCALE PULSE ===== */
+@keyframes scalePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.pulse { animation: scalePulse 2s ease-in-out infinite; }
+
+/* ===== SPIN ===== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== SHAKE ===== */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.shake { animation: shake 0.5s ease; }
+
+/* ===== BOUNCE IN ===== */
+@keyframes bounceIn {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.15); opacity: 1; }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ===== STAGGER CHILDREN ===== */
+.stagger-children > *:nth-child(1) { transition-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { transition-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { transition-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { transition-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { transition-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { transition-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { transition-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { transition-delay: 0.4s; }
+
+/* ===== LOADING SKELETON ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--cream) 25%,
+    #F0E8DC 50%,
+    var(--cream) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">🏡</span>
+        <span class="logo-text">Cozy Home</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">الرئيسية</a>
+        <a href="#categories" class="nav-link">الفئات</a>
+        <a href="#products" class="nav-link">المنتجات</a>
+        <a href="#offers" class="nav-link">العروض</a>
+        <a href="#contact" class="nav-link">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="بحث">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="السلة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SEARCH OVERLAY ===== -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن منتجاتك..." />
+      <button id="closeSearch">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-circle c1"></div>
+      <div class="hero-circle c2"></div>
+      <div class="hero-circle c3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge fade-in">🆕 وصل حديثاً</span>
+      <h1 class="hero-title fade-in delay-1">
+        اجعل منزلك<br /><em>أكثر دفئاً</em><br />وأناقةً
+      </h1>
+      <p class="hero-desc fade-in delay-2">
+        اكتشف مجموعتنا الفاخرة من الأدوات المنزلية المختارة بعناية لتمنح منزلك الراحة والجمال
+      </p>
+      <div class="hero-btns fade-in delay-3">
+        <a href="#products" class="btn btn-primary">تسوق الآن</a>
+        <a href="#categories" class="btn btn-outline">استكشف الفئات</a>
+      </div>
+      <div class="hero-stats fade-in delay-4">
+        <div class="stat"><strong>500+</strong><span>منتج</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>10K+</strong><span>عميل سعيد</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>5★</strong><span>تقييم</span></div>
+      </div>
+    </div>
+    <div class="hero-visual fade-in delay-2">
+      <div class="hero-card floating">
+        <div class="hero-img-placeholder">
+          <div class="room-illustration">
+            <div class="room-wall"></div>
+            <div class="room-shelf">
+              <div class="shelf-item s1">🪴</div>
+              <div class="shelf-item s2">🕯️</div>
+              <div class="shelf-item s3">📚</div>
+            </div>
+            <div class="room-couch">🛋️</div>
+            <div class="room-lamp">🪔</div>
+            <div class="room-rug"></div>
+          </div>
+        </div>
+        <div class="hero-card-badge">
+          <span>⭐ 4.9</span>
+          <small>أكثر من ١٠٠٠ تقييم</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE STRIP ===== -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>🏡 شحن مجاني فوق ٢٠٠ جنيه</span>
+      <span>✨ جودة مضمونة ١٠٠٪</span>
+      <span>🔄 إرجاع مجاني خلال ٣٠ يوم</span>
+      <span>💳 دفع آمن ومشفر</span>
+      <span>🎁 هدايا مجانية مع كل طلب</span>
+      <span>📦 توصيل سريع خلال ٤٨ ساعة</span>
+      <span>🏡 شحن مجاني فوق ٢٠٠ جنيه</span>
+      <span>✨ جودة مضمونة ١٠٠٪</span>
+      <span>🔄 إرجاع مجاني خلال ٣٠ يوم</span>
+      <span>💳 دفع آمن ومشفر</span>
+      <span>🎁 هدايا مجانية مع كل طلب</span>
+      <span>📦 توصيل سريع خلال ٤٨ ساعة</span>
+    </div>
+  </div>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">الفئات</span>
+        <h2 class="section-title">تسوق حسب الفئة</h2>
+        <p class="section-sub">كل ما تحتاجه لمنزل مثالي في مكان واحد</p>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card big" data-filter="مطبخ">
+          <div class="cat-emoji">🍳</div>
+          <h3>المطبخ</h3>
+          <p>أدوات طبخ احترافية</p>
+          <span class="cat-count">٨٥ منتج</span>
+        </div>
+        <div class="cat-card" data-filter="ديكور">
+          <div class="cat-emoji">🪴</div>
+          <h3>الديكور</h3>
+          <p>زيّن مساحتك</p>
+          <span class="cat-count">٦٢ منتج</span>
+        </div>
+        <div class="cat-card" data-filter="غرفة نوم">
+          <div class="cat-emoji">🛏️</div>
+          <h3>غرفة النوم</h3>
+          <p>راحة وأناقة</p>
+          <span class="cat-count">٤٤ منتج</span>
+        </div>
+        <div class="cat-card" data-filter="تنظيف">
+          <div class="cat-emoji">🧹</div>
+          <h3>التنظيف</h3>
+          <p>منزل نظيف دائماً</p>
+          <span class="cat-count">٣٨ منتج</span>
+        </div>
+        <div class="cat-card" data-filter="حمام">
+          <div class="cat-emoji">🚿</div>
+          <h3>الحمام</h3>
+          <p>لحظات استرخاء</p>
+          <span class="cat-count">٢٩ منتج</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">منتجاتنا</span>
+        <h2 class="section-title">الأكثر مبيعاً</h2>
+        <p class="section-sub">اختيارات مميزة لمنزل عصري وأنيق</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-cat="الكل">الكل</button>
+        <button class="filter-btn" data-cat="مطبخ">مطبخ</button>
+        <button class="filter-btn" data-cat="ديكور">ديكور</button>
+        <button class="filter-btn" data-cat="غرفة نوم">غرفة نوم</button>
+        <button class="filter-btn" data-cat="تنظيف">تنظيف</button>
+        <button class="filter-btn" data-cat="حمام">حمام</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="load-more-wrap">
+        <button class="btn btn-outline" id="loadMore">عرض المزيد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OFFERS BANNER ===== -->
+  <section class="offers-section" id="offers">
+    <div class="container">
+      <div class="offer-banner">
+        <div class="offer-content">
+          <span class="offer-tag">🔥 عرض محدود</span>
+          <h2>خصم ٣٠٪ على مجموعة المطبخ</h2>
+          <p>احصل على أفضل أدوات الطبخ بأسعار لا تُقاوم — العرض ينتهي قريباً!</p>
+          <div class="countdown" id="countdown">
+            <div class="count-box"><span id="hours">00</span><small>ساعة</small></div>
+            <div class="count-box"><span id="minutes">00</span><small>دقيقة</small></div>
+            <div class="count-box"><span id="seconds">00</span><small>ثانية</small></div>
+          </div>
+          <a href="#products" class="btn btn-white">اغتنم العرض</a>
+        </div>
+        <div class="offer-visual">
+          <div class="offer-emoji-stack">
+            <span class="oe oe1">🍳</span>
+            <span class="oe oe2">🥘</span>
+            <span class="oe oe3">🔪</span>
+            <span class="oe oe4">🥄</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">آراء العملاء</span>
+        <h2 class="section-title">ماذا يقول عملاؤنا؟</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"منتجات رائعة وجودة عالية جداً. الشحن كان سريع والتغليف كان ممتاز. هشتري تاني بالتأكيد!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">س</div>
+            <div><strong>سارة أحمد</strong><small>القاهرة</small></div>
+          </div>
+        </div>
+        <div class="testi-card featured">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"أفضل موقع للأدوات المنزلية! الأسعار معقولة والمنتجات بتفوق التوقعات. جودة عالية وخدمة ممتازة."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">م</div>
+            <div><strong>محمد علي</strong><small>الإسكندرية</small></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"طلبت مجموعة مطبخ كاملة وجتلي في يومين! الكل كان زي الصور بالظبط. شكراً Cozy Home!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">ن</div>
+            <div><strong>نور إبراهيم</strong><small>الجيزة</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box">
+        <div class="nl-content">
+          <h2>اشترك في نشرتنا البريدية</h2>
+          <p>احصل على أحدث العروض والمنتجات مباشرة في بريدك الإلكتروني</p>
+        </div>
+        <form class="nl-form" id="newsletterForm">
+          <input type="email" placeholder="بريدك الإلكتروني..." required />
+          <button type="submit" class="btn btn-primary">اشترك</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">تواصل معنا</span>
+        <h2 class="section-title">نحن هنا لمساعدتك</h2>
+        <p class="section-sub">لديك سؤال؟ تواصل معنا وسنرد عليك في أقرب وقت</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-card">
+            <span class="info-icon">📍</span>
+            <div><h4>العنوان</h4><p>١٢ شارع التحرير، القاهرة، مصر</p></div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">📞</span>
+            <div><h4>الهاتف</h4><p>٠١٠٠ ١٢٣ ٤٥٦٧</p></div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">✉️</span>
+            <div><h4>البريد</h4><p>hello@cozyhome.eg</p></div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">⏰</span>
+            <div><h4>ساعات العمل</h4><p>السبت – الخميس: ٩ص – ١٠م</p></div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>الاسم</label>
+              <input type="text" placeholder="اسمك الكامل" required />
+            </div>
+            <div class="form-group">
+              <label>البريد الإلكتروني</label>
+              <input type="email" placeholder="بريدك الإلكتروني" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>الموضوع</label>
+            <input type="text" placeholder="موضوع رسالتك" required />
+          </div>
+          <div class="form-group">
+            <label>الرسالة</label>
+            <textarea placeholder="اكتب رسالتك هنا..." rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">إرسال الرسالة</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-icon">🏡</span>
+            <span class="logo-text">Cozy Home</span>
+          </a>
+          <p>نحن نؤمن بأن كل منزل يستحق أن يكون مريحاً وجميلاً. نقدم لك أفضل الأدوات المنزلية بجودة عالية وأسعار منافسة.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="فيسبوك">📘</a>
+            <a href="#" class="social-link" aria-label="إنستغرام">📸</a>
+            <a href="#" class="social-link" aria-label="تويتر">🐦</a>
+            <a href="#" class="social-link" aria-label="يوتيوب">📺</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#categories">الفئات</a></li>
+            <li><a href="#products">المنتجات</a></li>
+            <li><a href="#offers">العروض</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>خدمة العملاء</h4>
+          <ul>
+            <li><a href="#">سياسة الإرجاع</a></li>
+            <li><a href="#">الشحن والتوصيل</a></li>
+            <li><a href="#">الأسئلة الشائعة</a></li>
+            <li><a href="#">الدعم الفني</a></li>
+            <li><a href="#">برنامج الولاء</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>الشركة</h4>
+          <ul>
+            <li><a href="#">من نحن</a></li>
+            <li><a href="#">وظائف</a></li>
+            <li><a href="#">شركاؤنا</a></li>
+            <li><a href="#">مدونتنا</a></li>
+            <li><a href="#">سياسة الخصوصية</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© ٢٠٢٥ Cozy Home — جميع الحقوق محفوظة</p>
+        <div class="payment-icons">
+          <span>💳</span><span>🏦</span><span>📱</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 سلة التسوق</h3>
+      <button class="close-cart" id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        <span>🛒</span>
+        <p>سلتك فارغة</p>
+        <small>أضف منتجات لبدء التسوق</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>الإجمالي:</span>
+        <strong id="cartTotal">٠ جنيه</strong>
+      </div>
+      <button class="btn btn-primary full-width" id="checkoutBtn">إتمام الشراء</button>
+    </div>
+  </aside>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
+
+<script>
+// ============================================
+// COZY HOME — PRODUCTS DATA
+// ============================================
+
+const PRODUCTS = [
+  // مطبخ
+  {
+    id: 1,
+    name: 'طقم أواني طبخ غرانيت',
+    category: 'مطبخ',
+    price: 450,
+    oldPrice: 650,
+    emoji: '🍳',
+    rating: 4.9,
+    reviews: 248,
+    badge: 'sale',
+    badgeText: '-٣٠٪',
+    description: 'طقم كامل من ٥ قطع، مقاوم للحرارة، غير لاصق'
+  },
+  {
+    id: 2,
+    name: 'خلاط كهربائي متعدد السرعات',
+    category: 'مطبخ',
+    price: 280,
+    oldPrice: null,
+    emoji: '🥤',
+    rating: 4.7,
+    reviews: 183,
+    badge: 'new',
+    badgeText: 'جديد',
+    description: 'قوة ١٢٠٠ واط، ١٠ سرعات، صوت هادئ'
+  },
+  {
+    id: 3,
+    name: 'طقم سكاكين احترافي ٦ قطع',
+    category: 'مطبخ',
+    price: 320,
+    oldPrice: 400,
+    emoji: '🔪',
+    rating: 4.8,
+    reviews: 92,
+    badge: null,
+    badgeText: null,
+    description: 'ستانليس ستيل عالي الجودة، مقبض مريح'
+  },
+  {
+    id: 4,
+    name: 'موقد غاز ٤ عيون استانليس',
+    category: 'مطبخ',
+    price: 1200,
+    oldPrice: 1500,
+    emoji: '🥘',
+    rating: 4.6,
+    reviews: 67,
+    badge: 'sale',
+    badgeText: '-٢٠٪',
+    description: 'تصميم أنيق، سهل التنظيف، ضمان ٢ سنة'
+  },
+  {
+    id: 5,
+    name: 'مجموعة أطباق سيراميك ٢٤ قطعة',
+    category: 'مطبخ',
+    price: 380,
+    oldPrice: null,
+    emoji: '🍽️',
+    rating: 4.5,
+    reviews: 134,
+    badge: 'new',
+    badgeText: 'جديد',
+    description: 'سيراميك فاخر، مقاوم للكسر، ألوان متعددة'
+  },
+  // ديكور
+  {
+    id: 6,
+    name: 'نبتة صناعية فاخرة مع إناء',
+    category: 'ديكور',
+    price: 150,
+    oldPrice: 200,
+    emoji: '🪴',
+    rating: 4.8,
+    reviews: 215,
+    badge: null,
+    badgeText: null,
+    description: 'لا تحتاج رعاية، تبدو طبيعية، إناء سيراميك'
+  },
+  {
+    id: 7,
+    name: 'شمعة عطرية فرنسية',
+    category: 'ديكور',
+    price: 85,
+    oldPrice: null,
+    emoji: '🕯️',
+    rating: 4.9,
+    reviews: 312,
+    badge: 'new',
+    badgeText: 'جديد',
+    description: 'عطر لافندر وفانيليا، تدوم ٦٠ ساعة'
+  },
+  {
+    id: 8,
+    name: 'إطار صور خشبي مجموعة ٦',
+    category: 'ديكور',
+    price: 195,
+    oldPrice: 260,
+    emoji: '🖼️',
+    rating: 4.6,
+    reviews: 88,
+    badge: 'sale',
+    badgeText: '-٢٥٪',
+    description: 'خشب طبيعي، مقاسات مختلفة، تصميم بوهيمي'
+  },
+  {
+    id: 9,
+    name: 'مرآة دائرية ذهبية',
+    category: 'ديكور',
+    price: 420,
+    oldPrice: null,
+    emoji: '🪞',
+    rating: 4.7,
+    reviews: 156,
+    badge: null,
+    badgeText: null,
+    description: 'قطر ٦٠ سم، إطار معدني ذهبي، حائطية'
+  },
+  // غرفة نوم
+  {
+    id: 10,
+    name: 'وسادة نوم مميزة بريشة الإوز',
+    category: 'غرفة نوم',
+    price: 220,
+    oldPrice: 300,
+    emoji: '🛏️',
+    rating: 4.9,
+    reviews: 428,
+    badge: 'sale',
+    badgeText: '-٢٧٪',
+    description: 'ريشة طبيعية، غلاف قطن ١٠٠٪، حجم قياسي'
+  },
+  {
+    id: 11,
+    name: 'غطاء سرير مبطن مخملي',
+    category: 'غرفة نوم',
+    price: 480,
+    oldPrice: null,
+    emoji: '🌙',
+    rating: 4.8,
+    reviews: 203,
+    badge: 'new',
+    badgeText: 'جديد',
+    description: 'مخمل فاخر، ألوان دافئة، قياس كبير ٢٢٠×٢٤٠'
+  },
+  {
+    id: 12,
+    name: 'مصباح ليلي بالإضاءة الدافئة',
+    category: 'غرفة نوم',
+    price: 135,
+    oldPrice: 180,
+    emoji: '🪔',
+    rating: 4.7,
+    reviews: 97,
+    badge: null,
+    badgeText: null,
+    description: 'LED دافئ، لمس للتشغيل، ٣ مستويات إضاءة'
+  },
+  // تنظيف
+  {
+    id: 13,
+    name: 'مكنسة كهربائية لاسلكية',
+    category: 'تنظيف',
+    price: 650,
+    oldPrice: 850,
+    emoji: '🌪️',
+    rating: 4.6,
+    reviews: 174,
+    badge: 'sale',
+    badgeText: '-٢٤٪',
+    description: 'بطارية ليثيوم، ٤٥ دقيقة شغل، فلتر هيبا'
+  },
+  {
+    id: 14,
+    name: 'طقم منظفات منزلية طبيعية',
+    category: 'تنظيف',
+    price: 120,
+    oldPrice: null,
+    emoji: '🧹',
+    rating: 4.5,
+    reviews: 89,
+    badge: 'new',
+    badgeText: 'جديد',
+    description: '٦ منتجات، آمنة للأطفال، برائحة الليمون'
+  },
+  // حمام
+  {
+    id: 15,
+    name: 'طقم منشفة مصري فاخر',
+    category: 'حمام',
+    price: 250,
+    oldPrice: 350,
+    emoji: '🛁',
+    rating: 4.8,
+    reviews: 267,
+    badge: 'sale',
+    badgeText: '-٢٩٪',
+    description: 'قطن مصري ١٠٠٪، طقم ٦ قطع، ناعم جداً'
+  },
+  {
+    id: 16,
+    name: 'موزع صابون أوتوماتيكي',
+    category: 'حمام',
+    price: 95,
+    oldPrice: null,
+    emoji: '🚿',
+    rating: 4.4,
+    reviews: 112,
+    badge: 'new',
+    badgeText: 'جديد',
+    description: 'لمس بدون تلامس، سعة ٣٨٠ مل، بطارية AA'
+  },
+];
+
+// ============================================
+// COZY HOME — CART FUNCTIONALITY
+// ============================================
+
+let cart = JSON.parse(localStorage.getItem('cozyhome_cart') || '[]');
+
+function saveCart() {
+  localStorage.setItem('cozyhome_cart', JSON.stringify(cart));
+}
+
+function updateCartUI() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  const totalEl = document.getElementById('cartTotal');
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="empty-cart">
+        <span>🛒</span>
+        <p>سلتك فارغة</p>
+        <small>أضف منتجات لبدء التسوق</small>
+      </div>`;
+    footer.style.display = 'none';
+    return;
+  }
+
+  footer.style.display = 'block';
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item" data-id="${item.id}">
+      <div class="cart-item-img">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+      </div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  totalEl.textContent = formatPrice(total);
+}
+
+function addToCart(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  const existingItem = cart.find(item => item.id === productId);
+  if (existingItem) {
+    existingItem.qty += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      emoji: product.emoji,
+      qty: 1
+    });
+  }
+
+  saveCart();
+  updateCartUI();
+  showToast(`✅ تم إضافة "${product.name}" للسلة`);
+  animateCartBtn();
+}
+
+function changeQty(productId, delta) {
+  const item = cart.find(item => item.id === productId);
+  if (!item) return;
+
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(i => i.id !== productId);
+  }
+
+  saveCart();
+  updateCartUI();
+}
+
+function formatPrice(price) {
+  return `${price.toLocaleString('ar-EG')} جنيه`;
+}
+
+function animateCartBtn() {
+  const btn = document.getElementById('cartBtn');
+  btn.classList.add('shake');
+  setTimeout(() => btn.classList.remove('shake'), 500);
+}
+
+function openCart() {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Event Listeners for Cart
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('cartBtn').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    showToast('🎉 سيتم تحويلك لصفحة الدفع قريباً!');
+    closeCart();
+  });
+
+  updateCartUI();
+});
+
+// ============================================
+// COZY HOME — UI INTERACTIONS
+// ============================================
+
+// ===== TOAST =====
+function showToast(message, duration = 2500) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+// ===== NAVBAR SCROLL =====
+function initNavbar() {
+  const navbar = document.getElementById('navbar');
+  const navLinks = document.getElementById('navLinks');
+  const hamburger = document.getElementById('hamburger');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+    updateActiveNavLink();
+  });
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    const spans = hamburger.querySelectorAll('span');
+    if (navLinks.classList.contains('open')) {
+      spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+    } else {
+      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    }
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    });
+  });
+}
+
+function updateActiveNavLink() {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-link');
+  let currentSection = '';
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (window.scrollY >= sectionTop) {
+      currentSection = section.getAttribute('id');
+    }
+  });
+
+  links.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === `#${currentSection}`) {
+      link.classList.add('active');
+    }
+  });
+}
+
+// ===== SEARCH =====
+function initSearch() {
+  const searchBtn = document.getElementById('searchBtn');
+  const closeSearch = document.getElementById('closeSearch');
+  const searchOverlay = document.getElementById('searchOverlay');
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+
+  searchBtn.addEventListener('click', () => {
+    searchOverlay.classList.add('active');
+    setTimeout(() => searchInput.focus(), 100);
+  });
+
+  closeSearch.addEventListener('click', () => {
+    searchOverlay.classList.remove('active');
+    searchInput.value = '';
+    searchResults.innerHTML = '';
+  });
+
+  searchOverlay.addEventListener('click', (e) => {
+    if (e.target === searchOverlay) {
+      searchOverlay.classList.remove('active');
+      searchInput.value = '';
+      searchResults.innerHTML = '';
+    }
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.trim();
+    if (query.length < 2) {
+      searchResults.innerHTML = '';
+      return;
+    }
+
+    const results = PRODUCTS.filter(p =>
+      p.name.includes(query) ||
+      p.category.includes(query) ||
+      (p.description && p.description.includes(query))
+    );
+
+    if (results.length === 0) {
+      searchResults.innerHTML = `<div class="search-result-item" style="color:rgba(255,255,255,0.6)">لا توجد نتائج للبحث عن "${query}"</div>`;
+      return;
+    }
+
+    searchResults.innerHTML = results.slice(0, 5).map(p => `
+      <div class="search-result-item" onclick="handleSearchClick(${p.id})">
+        <span style="font-size:1.5rem">${p.emoji}</span>
+        <div>
+          <div style="font-weight:600;color:#1A1208">${p.name}</div>
+          <div style="font-size:0.8rem;color:#7A6255">${p.category} • ${formatPrice(p.price)}</div>
+        </div>
+      </div>
+    `).join('');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchOverlay.classList.contains('active')) {
+      searchOverlay.classList.remove('active');
+      searchInput.value = '';
+      searchResults.innerHTML = '';
+    }
+  });
+}
+
+function handleSearchClick(productId) {
+  document.getElementById('searchOverlay').classList.remove('active');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').innerHTML = '';
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => addToCart(productId), 800);
+}
+
+// ===== SCROLL REVEAL =====
+function initScrollReveal() {
+  const elements = document.querySelectorAll('.cat-card, .testi-card, .info-card, .section-header');
+
+  elements.forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = `${(i % 5) * 0.08}s`;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  elements.forEach(el => observer.observe(el));
+}
+
+// ===== BACK TO TOP =====
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// ===== COUNTDOWN =====
+function initCountdown() {
+  // Set target to 48 hours from now
+  const targetTime = new Date().getTime() + (48 * 60 * 60 * 1000);
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetTime - now;
+
+    if (distance < 0) {
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('minutes').textContent = '00';
+      document.getElementById('seconds').textContent = '00';
+      return;
+    }
+
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
+
+// ===== CATEGORY FILTER ===== (clicking category cards filters products)
+function initCategoryCards() {
+  document.querySelectorAll('.cat-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const filter = card.getAttribute('data-filter');
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        const btn = document.querySelector(`.filter-btn[data-cat="${filter}"]`);
+        if (btn) btn.click();
+      }, 600);
+    });
+  });
+}
+
+// ===== FORMS =====
+function initForms() {
+  const nlForm = document.getElementById('newsletterForm');
+  nlForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    showToast('🎉 تم الاشتراك بنجاح! شكراً لك');
+    nlForm.reset();
+  });
+
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    showToast('✅ تم إرسال رسالتك بنجاح! سنرد عليك قريباً');
+    contactForm.reset();
+  });
+}
+
+// ============================================
+// COZY HOME — MAIN ENTRY POINT
+// ============================================
+
+// ===== PRODUCTS RENDERING =====
+let currentFilter = 'الكل';
+let showingCount = 8;
+const PRODUCTS_PER_PAGE = 8;
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const loadMoreBtn = document.getElementById('loadMore');
+
+  let filtered = currentFilter === 'الكل'
+    ? PRODUCTS
+    : PRODUCTS.filter(p => p.category === currentFilter);
+
+  const visible = filtered.slice(0, showingCount);
+
+  grid.innerHTML = visible.map((p, i) => `
+    <div class="product-card" style="animation-delay:${(i % 4) * 0.08}s">
+      <div class="product-img">
+        ${p.badge ? `<span class="product-badge ${p.badge}">${p.badgeText}</span>` : ''}
+        <button class="wishlist-btn" onclick="toggleWishlist(this, ${p.id})" aria-label="المفضلة">🤍</button>
+        <span style="pointer-events:none">${p.emoji}</span>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.category}</div>
+        <h3 class="product-name">${p.name}</h3>
+        <div class="product-rating">
+          <span class="stars-sm">${getStars(p.rating)}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <div class="product-price-row">
+          <div class="price-wrap">
+            <span class="price-new">${p.price.toLocaleString('ar-EG')} جنيه</span>
+            ${p.oldPrice ? `<span class="price-old">${p.oldPrice.toLocaleString('ar-EG')}</span>` : ''}
+          </div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})" aria-label="أضف للسلة" title="أضف للسلة">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Show/hide load more
+  if (showingCount >= filtered.length) {
+    loadMoreBtn.style.display = 'none';
+  } else {
+    loadMoreBtn.style.display = 'inline-flex';
+  }
+}
+
+function getStars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  let stars = '⭐'.repeat(full);
+  if (half) stars += '⭐';
+  return stars;
+}
+
+function toggleWishlist(btn, productId) {
+  btn.classList.toggle('active');
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (btn.classList.contains('active')) {
+    btn.textContent = '❤️';
+    showToast(`❤️ تمت إضافة "${product.name}" للمفضلة`);
+  } else {
+    btn.textContent = '🤍';
+    showToast(`💔 تمت إزالة "${product.name}" من المفضلة`);
+  }
+}
+
+function initFilter() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.getAttribute('data-cat');
+      showingCount = PRODUCTS_PER_PAGE;
+      renderProducts();
+    });
+  });
+
+  document.getElementById('loadMore').addEventListener('click', () => {
+    showingCount += PRODUCTS_PER_PAGE;
+    renderProducts();
+  });
+}
+
+// ===== INIT ALL =====
+document.addEventListener('DOMContentLoaded', () => {
+  // Render products
+  renderProducts();
+
+  // Init all UI modules
+  initNavbar();
+  initSearch();
+  initScrollReveal();
+  initBackToTop();
+  initCountdown();
+  initCategoryCards();
+  initForms();
+  initFilter();
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  console.log('%c🏡 Cozy Home', 'color:#C4622D;font-size:1.5rem;font-weight:bold');
+  console.log('%cموقع الأدوات المنزلية الأنيق', 'color:#7C9A7E;font-size:1rem');
+});
+
+</script>
+</body>
+</html>
